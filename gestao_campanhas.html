@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestão de Campanhas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dim: rgba(201,168,76,0.15);
+    --dark: #0E0E0E;
+    --dark2: #1A1A1A;
+    --dark3: #242424;
+    --white: #FFFFFF;
+  }
+
+  body {
+    background: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .slide {
+    width: 1200px;
+    max-width: 100%;
+    background: var(--dark2);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.7);
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    min-height: 620px;
+    position: relative;
+  }
+
+  /* Corner accents */
+  .corner { position: absolute; width: 44px; height: 44px; z-index: 10; }
+  .corner-tl { top: 18px; left: 18px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); border-radius: 4px 0 0 0; }
+  .corner-tr { top: 18px; right: 18px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); border-radius: 0 4px 0 0; }
+  .corner-bl { bottom: 18px; left: 18px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); border-radius: 0 0 0 4px; }
+  .corner-br { bottom: 18px; right: 18px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); border-radius: 0 0 4px 0; }
+
+  /* LEFT PANEL */
+  .left {
+    background: var(--dark3);
+    padding: 52px 40px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    border-right: 1px solid rgba(201,168,76,0.12);
+  }
+
+  .left::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to top, rgba(201,168,76,0.05), transparent);
+    pointer-events: none;
+  }
+
+  .left-top {}
+
+  /* Icon area */
+  .icon-wrap {
+    width: 80px;
+    height: 80px;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 36px;
+    background: rgba(201,168,76,0.06);
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .icon-wrap svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: block;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+
+  .left-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.5s 0.15s ease both;
+  }
+
+  .left-title em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .left-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.7;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+
+  /* Stat pill */
+  .stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.22);
+    border-radius: 100px;
+    padding: 10px 20px;
+    animation: fadeUp 0.5s 0.25s ease both;
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+  }
+
+  /* RIGHT PANEL */
+  .right {
+    padding: 52px 52px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  /* Section */
+  .section {
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-icon svg { width: 15px; height: 15px; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.06);
+    margin-bottom: 18px;
+  }
+
+  /* Items */
+  .items { display: flex; flex-direction: column; gap: 12px; }
+
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--dark3);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .item:hover {
+    border-color: rgba(201,168,76,0.25);
+    transform: translateX(4px);
+  }
+
+  .item-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .item-text {
+    font-size: 13.5px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+  }
+
+  .item-text strong {
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  /* Highlight item */
+  .item.featured {
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.03));
+    border-color: rgba(201,168,76,0.2);
+  }
+
+  .item.featured .item-text {
+    color: rgba(255,255,255,0.9);
+  }
+
+  /* Separator between sections */
+  .section-sep {
+    height: 1px;
+    background: linear-gradient(to right, rgba(201,168,76,0.15), transparent);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation: fadeUp 0.5s 0.2s ease both; }
+  .section:nth-child(2) { animation: fadeUp 0.5s 0.3s ease both; }
+  .section:nth-child(3) { animation: fadeUp 0.5s 0.4s ease both; }
+  .section-sep:nth-child(2) { animation: fadeUp 0.5s 0.25s ease both; }
+  .section-sep:nth-child(4) { animation: fadeUp 0.5s 0.35s ease both; }
+</style>
+</head>
+<body>
+<div class="slide">
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="left-top">
+      <div class="icon-wrap">
+        <!-- Bar chart rising icon -->
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="24" width="6" height="12" rx="1.5" fill="#C9A84C" opacity="0.6"/>
+          <rect x="13" y="17" width="6" height="19" rx="1.5" fill="#C9A84C" opacity="0.75"/>
+          <rect x="22" y="10" width="6" height="26" rx="1.5" fill="#C9A84C"/>
+          <path d="M6 20 L15 13 L24 7 L33 3" stroke="#F0D080" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="33" cy="3" r="2" fill="#F0D080"/>
+        </svg>
+      </div>
+
+      <span class="eyebrow">Área de atuação</span>
+
+      <h1 class="left-title">Gestão de<br><em>Campanhas</em></h1>
+
+      <p class="left-desc">Processo de criação, implementação e análise de campanhas comerciais e editoriais.</p>
+    </div>
+
+    <div class="stat-pill">
+      <span class="stat-number">+1M</span>
+      <span class="stat-label">pageviews médios<br>por campanha</span>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 4h12M2 8h8M2 12h5" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="section-title">Gestão de Campanhas & Clientes</span>
+      </div>
+      <div class="divider"></div>
+      <div class="items">
+        <div class="item">
+          <div class="item-dot"></div>
+          <p class="item-text">Criação e gestão de <strong>mais de X campanhas comerciais</strong> para mais de X marcas simultaneamente</p>
+        </div>
+        <div class="item">
+          <div class="item-dot"></div>
+          <p class="item-text">Organização de briefings, alinhamento com clientes, criação de artes e títulos para campanhas</p>
+        </div>
+        <div class="item">
+          <div class="item-dot"></div>
+          <p class="item-text">Gestão simultânea de <strong>mais de 25 canais</strong> editoriais e comerciais</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-sep"></div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 12 L5 8 L8 10 L11 5 L14 3" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="section-title">Resultados & Performance</span>
+      </div>
+      <div class="divider"></div>
+      <div class="items">
+        <div class="item featured">
+          <div class="item-dot"></div>
+          <p class="item-text">Entregas com média de <strong>+1 milhão de pageviews</strong> por campanha comercial</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-sep"></div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">
+          <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="3" width="12" height="10" rx="1.5" stroke="#C9A84C" stroke-width="1.5"/>
+            <path d="M5 7h6M5 10h4" stroke="#C9A84C" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="section-title">Produção de Conteúdo</span>
+      </div>
+      <div class="divider"></div>
+      <div class="items">
+        <div class="item">
+          <div class="item-dot"></div>
+          <p class="item-text">Construção de perfis de marca e curadoria de receitas e imagens</p>
+        </div>
+        <div class="item">
+          <div class="item-dot"></div>
+          <p class="item-text">Estruturação de canais personalizados e produção de publieditoriais</p>
+        </div>
+        <div class="item">
+          <div class="item-dot"></div>
+          <p class="item-text">Foco em alinhamento estratégico e <strong>metas de performance</strong> (pageviews e resultados de campanha)</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
